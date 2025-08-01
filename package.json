@@ -1,6 +1,6 @@
 {
   "name": "mcp-server-proxy",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A tool that proxies MCP servers or merges multiple MCP servers into a single MCP server",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

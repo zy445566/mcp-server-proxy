@@ -30,16 +30,23 @@ async function main() {
         name: "mcp-proxy-server",
         version: "1.0.0",
     })
-    
-    // Connect to first MCP server
-    const sseClientTransport1 = new SSEClientTransport(new URL("http://your-mcp-sse-url1/sse"))
-    await proxyMcp(server, sseClientTransport1)
-    
-    // Connect to second MCP server
-    const sseClientTransport2 = new SSEClientTransport(new URL("http://your-mcp-sse-url2/sse"))
-    await proxyMcp(server, sseClientTransport2)
-    
-    // Start the proxy server using stdio transport
+
+    // Add mcp sse url to proxy
+    const sseClientTransport = new SSEClientTransport(new URL("http://your-mcp-sse-url/sse"))
+    await proxyMcp(server, sseClientTransport)
+
+    // Add stdio mcp server to proxy
+    const stdioClientTransport = new StdioClientTransport({
+        command:"node",
+        args: ["dist/example.js"],
+    })
+    await proxyMcp(server, stdioClientTransport)
+
+    // Add streamable http mcp server to proxy
+    const streamableHTTPClientTransport = new StreamableHTTPClientTransport(new URL("http://your-mcp-http-url"))
+    await proxyMcp(server, streamableHTTPClientTransport)
+
+    //  Start the proxy server example as a stdio transport
     const stdioServerTransport = new StdioServerTransport()
     server.connect(stdioServerTransport)
     console.error("MCP Proxy Server running on stdio");
