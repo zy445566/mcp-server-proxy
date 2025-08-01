@@ -1,0 +1,54 @@
+{
+  "name": "mcp-server-proxy",
+  "version": "1.0.0",
+  "description": "A tool that proxies MCP servers or merges multiple MCP servers into a single MCP server",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "npx rimraf dist",
+    "prebuild": "npm run clean",
+    "prepublishOnly": "npm run build",
+    "lint": "eslint src --ext .ts",
+    "start:example": "ts-node src/example.ts",
+    "test": "echo \"No tests specified yet\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zy445566/mcp-server-proxy.git"
+  },
+  "keywords": [
+    "mcp",
+    "proxy",
+    "server",
+    "merge",
+    "model-context-protocol",
+    "ai",
+    "llm"
+  ],
+  "author": "zy445566",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/zy445566/mcp-server-proxy/issues"
+  },
+  "homepage": "https://github.com/zy445566/mcp-server-proxy#readme",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.1.0",
+    "@typescript-eslint/eslint-plugin": "^8.38.0",
+    "eslint": "^8.56.0",
+    "rimraf": "^5.0.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
+  }
+}
